@@ -1,36 +1,25 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
+fastq_file="${1:-}"
+output_file="outputs/read_lengths.csv"
 
-# Récupérer le nom du fichier passé en arguement
-FASTQ_FILE=$1
-
-# Vérifier si le fichier a été fourni 
-if [ -z "$FASTQ_FILE" ]; then 
-        echo "Usage: $0 nom_du_fichier.fastq"
-        exit 1
-fi 
-
-# Vérifier si le fichier existe 
-if [ ! -f "$FASTQ_FILE" ]; then
-        echo "Le fichier $FASTQ_FILE n'existe pas"
-        exit 1
+if [[ -z "$fastq_file" ]]; then
+  echo "Usage: $0 fichier.fastq" >&2
+  exit 1
 fi
 
-echo "Le fichier FASTQ fourni est : $FASTQ_FILE"
+if [[ ! -f "$fastq_file" ]]; then
+  echo "Fichier introuvable : $fastq_file" >&2
+  exit 1
+fi
 
-# Compter le nombre total de lignes du fichier
-nombre_lignes=`wc -l < $FASTQ_FILE`
+mkdir -p outputs
+echo "SeqID,Length" > "$output_file"
 
-# Calculer le nombre de séquences
-nombre_sequence=$((nombre_lignes / 4))
+awk '
+  NR % 4 == 1 { id = substr($1, 2) }
+  NR % 4 == 2 { print id "," length($0) }
+' "$fastq_file" >> "$output_file"
 
-echo "Le fichier $FASTQ_FILE contient $nombre_sequence séquences."
-
-
-# On écrit l'en-tête du CSV
-echo "SeqID,Length" > outputs/read_lengths.csv
-
-# On lance awk
-awk 'NR % 4 == 1 { id = substr($1, 2) } 
-     NR % 4 == 2 { print id "," length($0) } 
-    ' $FASTQ_FILE >> outputs/read_lengths.csv
+echo "Table créée : $output_file"
