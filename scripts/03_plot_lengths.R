@@ -2,57 +2,42 @@
 
 library(ggplot2)
 
-# 1. Lire le CSV
 input_file <- "outputs/read_lengths.csv"
+output_file <- "outputs/length_dist.png"
+
 if (!file.exists(input_file)) {
-  stop("Erreur : Le fichier outputs/read_lengths.csv est introuvable.")
+  stop("Fichier introuvable : ", input_file)
 }
 
-data <- read.table(
-  input_file,
-  header = TRUE,
-  sep = ",",
-  stringsAsFactors = FALSE
-)
-
-# Sécurisation du type numérique
+data <- read.csv(input_file, stringsAsFactors = FALSE)
 data$Length <- as.numeric(data$Length)
 
-# 2. Calculs statistiques pour l'annotation
-mean_len <- round(mean(data$Length), 1)
-nb_reads <- nrow(data)
+if (anyNA(data$Length)) {
+  stop("La colonne Length contient des valeurs non numériques.")
+}
 
-# 3. Préparation de la sauvegarde
-png("outputs/length_dist.png", width=800, height=600) # On augmente la résolution
+mean_length <- round(mean(data$Length), 1)
+read_count <- nrow(data)
 
-# 4. Création du graphique Pro
 plot <- ggplot(data, aes(x = Length)) +
-  
-  
-  geom_histogram(binwidth = 5, fill = "steelblue", color = "white", alpha = 0.8) +
-  
-  geom_vline(aes(xintercept = mean(Length)), color = "red", linetype = "dashed", size = 1) +
-  
-  annotate("text", x = mean_len + 15, y = 50, label = paste("Moyenne :", mean_len, "pb"), color = "red") +
-  
-  theme_classic() +
-  
-  labs(
-    title = "Distribution des longueurs de séquences (Quality Control)",
-    subtitle = paste("Analyse effectuée sur", nb_reads, "séquences"),
-    x = "Longueur des reads (paires de bases)",
-    y = "Fréquence",
-    caption = "Généré par FastQ-Explorer"
+  geom_histogram(binwidth = 5, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = mean_length, color = "firebrick", linetype = "dashed") +
+  annotate(
+    "text",
+    x = mean_length,
+    y = Inf,
+    label = paste("Moyenne :", mean_length, "pb"),
+    vjust = 1.5,
+    color = "firebrick"
   ) +
-  
-  
-  theme(
-    plot.title = element_text(size = 20, face = "bold"),
-    axis.title = element_text(size = 14),
-    axis.text = element_text(size = 12)
+  theme_classic() +
+  labs(
+    title = "Distribution des longueurs de reads",
+    subtitle = paste(read_count, "reads analysés"),
+    x = "Longueur (pb)",
+    y = "Fréquence",
+    caption = "FastQ-Explorer"
   )
 
-print(plot)
-dev.off()
-
-message("Graphique généré avec succès : outputs/length_dist.png")
+ggsave(output_file, plot, width = 8, height = 6, dpi = 100)
+message("Graphique créé : ", output_file)
