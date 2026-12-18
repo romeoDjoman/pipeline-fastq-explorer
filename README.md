@@ -1,8 +1,8 @@
 # FastQ-Explorer
 
-Outil léger d’exploration de fichiers FASTQ non compressés. Il extrait des informations structurelles directement depuis le fichier, prépare une table de longueurs de reads et génère une visualisation sous R.
+Projet personnel conçu et développé par **Roméo DJOMAN** pour explorer la structure de fichiers FASTQ non compressés. Il extrait des informations directement depuis le fichier, prépare une table de longueurs de reads et génère une visualisation sous R.
 
-Le projet montre comment combiner Bash, `awk` et R pour produire un résultat reproductible à partir d’un fichier de séquençage, sans charger l’ensemble des données en mémoire dans R.
+Ce dépôt fait partie de mon portfolio bioinformatique. Il montre comment combiner Bash, `awk` et R pour produire un résultat reproductible à partir d’un fichier de séquençage, sans charger l’ensemble des données en mémoire dans R.
 
 ## Résultats produits
 
@@ -21,23 +21,22 @@ Prérequis : Bash, `awk`, R et le package `ggplot2`.
 ```bash
 git clone https://github.com/romeoDjoman/pipeline-fastq-explorer.git
 cd pipeline-fastq-explorer
-mkdir -p outputs
 bash scripts/01_count_reads.sh data/sample.fastq
 bash scripts/02_extract_lengths.sh data/sample.fastq
 Rscript scripts/03_plot_lengths.R
 ```
 
-## Fichiers principaux
+## Scripts à consulter
 
 - [`01_count_reads.sh`](./scripts/01_count_reads.sh) : vérification du fichier et comptage des reads ;
 - [`02_extract_lengths.sh`](./scripts/02_extract_lengths.sh) : création de la table de longueurs avec `awk` ;
 - [`03_plot_lengths.R`](./scripts/03_plot_lengths.R) : histogramme et calcul de la longueur moyenne ;
 - [`outputs/`](./outputs) : résultats générés localement.
 
-## Ce que ce projet démontre
+## Compétences illustrées
 
-- navigation et traitement de fichiers FASTQ en ligne de commande ;
-- scripts Bash avec contrôles simples des arguments et des fichiers ;
+- traitement de fichiers FASTQ en ligne de commande ;
+- scripts Bash avec validation des arguments et des fichiers ;
 - extraction de données textuelles avec `awk` ;
 - préparation d’un tableau CSV et visualisation avec R/`ggplot2` ;
 - séparation des étapes d’un traitement pour faciliter leur lecture et leur réutilisation.
@@ -49,3 +48,7 @@ FastQ-Explorer fournit une première exploration de la structure et des longueur
 ## Technologies
 
 Bash · awk · R · ggplot2 · FASTQ
+
+## Auteur
+
+[Roméo DJOMAN](https://github.com/romeoDjoman) · [LinkedIn](https://www.linkedin.com/in/romeodjoman)
