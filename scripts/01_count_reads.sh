@@ -1,26 +1,24 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-# Récupérer le nom du fichier passé en arguement
-FASTQ_FILE=$1
+fastq_file="${1:-}"
 
-# Vérifier si le fichier a été fourni 
-if [ -z "$FASTQ_FILE" ]; then 
-	echo "Usage: $0 nom_du_fichier.fastq"
-	exit 1
-fi 
-
-# Vérifier si le fichier existe 
-if [ ! -f "$FASTQ_FILE" ]; then
-	echo "Le fichier $FASTQ_FILE n'existe pas"
-	exit 1
+if [[ -z "$fastq_file" ]]; then
+  echo "Usage: $0 fichier.fastq" >&2
+  exit 1
 fi
 
-echo "Le fichier FASTQ fourni est : $FASTQ_FILE"
+if [[ ! -f "$fastq_file" ]]; then
+  echo "Fichier introuvable : $fastq_file" >&2
+  exit 1
+fi
 
-# Compter le nombre total de lignes du fichier
-nombre_lignes=`wc -l < $FASTQ_FILE`
+line_count=$(wc -l < "$fastq_file")
+read_count=$((line_count / 4))
 
-# Calculer le nombre de séquences
-nombre_sequence=$((nombre_lignes / 4))
+if (( line_count % 4 != 0 )); then
+  echo "Avertissement : le nombre de lignes n’est pas multiple de 4." >&2
+fi
 
-echo "Le fichier $FASTQ_FILE contient $nombre_sequence séquences."
+echo "Fichier : $fastq_file"
+echo "Reads estimés : $read_count"
