@@ -1,79 +1,51 @@
-# 🧬 Pipeline FastQ-Explorer
+# FastQ-Explorer
 
-![Bash](https://img.shields.io/badge/Language-Bash-4EAA25?style=flat-square)
-![R](https://img.shields.io/badge/Statistics-R-276DC3?style=flat-square)
-![Bioinformatics](https://img.shields.io/badge/Domain-Bioinformatics-ff69b4?style=flat-square)
+Outil léger d’exploration de fichiers FASTQ non compressés. Il extrait des informations structurelles directement depuis le fichier, prépare une table de longueurs de reads et génère une visualisation sous R.
 
-**Un pipeline automatisé pour le Contrôle Qualité (QC) rapide des données de séquençage NGS.**
+Le projet montre comment combiner Bash, `awk` et R pour produire un résultat reproductible à partir d’un fichier de séquençage, sans charger l’ensemble des données en mémoire dans R.
 
-J'ai conçu et développé FastQ-Explorer avec un objectif précis : combler le fossé entre la donnée brute et son interprétation biologique.
-En tant qu'Ingénieur Biologiste devenu Développeur, j'ai voulu démontrer comment l'automatisation (Bash) et la visualisation statistique (R) peuvent transformer une tâche de contrôle qualité fastidieuse en un processus instantané et reproductible. Ce projet est la mise en pratique de ma double compétence : appliquer la rigueur du développement logiciel (gestion d'erreurs, modularité) aux problématiques concrètes du séquençage NGS.
+## Résultats produits
 
----
+À partir d’un fichier FASTQ, les scripts :
 
-## 📊 Aperçu du Résultat
+- comptent les reads à partir de la structure en quatre lignes du format FASTQ ;
+- extraient les identifiants et les longueurs des séquences dans `outputs/read_lengths.csv` ;
+- produisent un histogramme de distribution des longueurs dans `outputs/length_dist.png`.
 
-Voici le type de rapport graphique généré automatiquement par le pipeline à partir d'un fichier de séquençage brut :
+![Exemple de distribution des longueurs](https://github.com/user-attachments/assets/d6b08703-edb4-402a-83a3-4175c8c7c351)
 
-<img width="800" height="600" alt="length_dist" src="https://github.com/user-attachments/assets/d6b08703-edb4-402a-83a3-4175c8c7c351" />
+## Utilisation
 
----
+Prérequis : Bash, `awk`, R et le package `ggplot2`.
 
-## 🚀 Fonctionnalités Clés
-
-*   **Orchestration Bash :** Script maître (`run_pipeline.sh`) gérant les dépendances et les erreurs (Exit codes).
-*   **Data Mining (awk) :** Extraction haute performance des métadonnées sans charger tout le fichier en mémoire.
-*   **Visualisation (ggplot2) :** Génération automatique d'histogrammes avec lignes de moyenne et annotations dynamiques.
-*   **Programmation défensive :** Vérification des arguments, existence des fichiers et gestion des exceptions.
-
-## 🛠️ Stack Technique
-
-*   **Langages :** Shell Scripting (Bash), R.
-*   **Librairies :** `ggplot2` (Visualisation), `awk` (Traitement de texte).
-*   **Données :** Format FASTQ (Illumina/Sanger).
-
-## 📂 Structure du Projet
-
-```text
-FastQ-Explorer/
-├── assets/            
-├── data/              # Fichiers bruts
-├── outputs/           # Résultats générés (CSV & PNG)
-├── scripts/           # Code source
-│   ├── 01_count_reads.sh      # Comptage des entrées
-│   ├── 02_extract_lengths.sh  # Parsing via awk
-│   └── 03_plot_lengths.R      # Génération du plot R
-└── run_pipeline.sh    # 🏁 Script Maître (Point d'entrée)
+```bash
+git clone https://github.com/romeoDjoman/pipeline-fastq-explorer.git
+cd pipeline-fastq-explorer
+mkdir -p outputs
+bash scripts/01_count_reads.sh data/sample.fastq
+bash scripts/02_extract_lengths.sh data/sample.fastq
+Rscript scripts/03_plot_lengths.R
 ```
 
-## 💻 Installation et Utilisation
+## Fichiers principaux
 
-1. **Cloner le projet :**
-   ```bash
-   git clone https://github.com/romeoDjoman/pipeline-fastq-explorer.git
-   cd pipeline-fastq-explorer
-   ```
+- [`01_count_reads.sh`](./scripts/01_count_reads.sh) : vérification du fichier et comptage des reads ;
+- [`02_extract_lengths.sh`](./scripts/02_extract_lengths.sh) : création de la table de longueurs avec `awk` ;
+- [`03_plot_lengths.R`](./scripts/03_plot_lengths.R) : histogramme et calcul de la longueur moyenne ;
+- [`outputs/`](./outputs) : résultats générés localement.
 
-2. **Rendre le script exécutable :**
-   ```bash
-   chmod +x run_pipeline.sh
-   ```
+## Ce que ce projet démontre
 
-3. **Lancer l'analyse :**
-   ```bash
-   ./run_pipeline.sh data/sample.fastq
-   ```
+- navigation et traitement de fichiers FASTQ en ligne de commande ;
+- scripts Bash avec contrôles simples des arguments et des fichiers ;
+- extraction de données textuelles avec `awk` ;
+- préparation d’un tableau CSV et visualisation avec R/`ggplot2` ;
+- séparation des étapes d’un traitement pour faciliter leur lecture et leur réutilisation.
 
-4. **Consulter les résultats :**
-   Les fichiers seront générés dans le dossier `outputs/`.
+## Périmètre et limites
 
----
+FastQ-Explorer fournit une première exploration de la structure et des longueurs de reads. Il ne remplace pas un contrôle qualité complet : il ne calcule pas les scores de qualité par base, ne détecte pas les adaptateurs, ne réalise pas de trimming et n’interprète pas la qualité biologique des reads.
 
-## 👨‍💻 Auteur
+## Technologies
 
-**Roméo Djoman**  
-Ingénieur Biologiste & Développeur Full-Stack.  
-*Projet réalisé dans le cadre d'un portfolio technique démontrant l'automatisation de flux NGS.*
-
-[Mon Profil GitHub](https://github.com/romeoDjoman)
-```
+Bash · awk · R · ggplot2 · FASTQ
