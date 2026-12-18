@@ -1,8 +1,8 @@
 # FastQ-Explorer
 
-J’ai développé FastQ-Explorer dans le cadre de la constitution de mon portfolio bioinformatique. Ce projet explore la structure d’un fichier FASTQ non compressé, extrait les longueurs des reads et produit une visualisation sous R.
+J’ai développé FastQ-Explorer pour mettre en pratique une démarche d’analyse reproductible sur un fichier FASTQ non compressé. Le projet extrait les longueurs des reads et produit une visualisation sous R.
 
-L’objectif est de montrer une chaîne de traitement simple et lisible, depuis le fichier brut jusqu’à un tableau CSV et une figure. Il s’agit d’une première exploration de données, pas d’un pipeline complet de contrôle qualité NGS.
+L’objectif est de présenter une chaîne de traitement simple et lisible, depuis le fichier brut jusqu’à un tableau CSV et une figure. Il s’agit d’une première exploration de données, pas d’un pipeline complet de contrôle qualité NGS.
 
 ## Résultat visible
 
